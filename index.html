@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="Author" content="Jefrin Telaumbanua">
+    <title>Happy Valentine Day | By JEFF</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet">
+    <style>
+      /* === BASE & VARIABLES === */
+      :root {
+        --bg-color: #fce4ec;
+        --text-color: #333;
+        --primary: #ff4d6d;
+        --secondary: #8338ec;
+        --glass-bg: rgba(255, 255, 255, 0.4);
+        --glass-border: rgba(255, 255, 255, 0.6);
+        --font-heading: 'Fredoka One', cursive;
+        --font-body: 'Nunito', sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        cursor: none;
+        /* Hide default cursor for custom emoji cursor */
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: var(--font-body);
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      /* === FLOATING SHAPES BACKGROUND === */
+      .bg-shapes {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .shape {
+        position: absolute;
+        background: rgba(255, 77, 109, 0.1);
+        border-radius: 50%;
+        animation: float 15s infinite linear;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) scale(0.5) rotate(0deg);
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(-20vh) scale(1.5) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* === CUSTOM CURSOR & TRAIL === */
+      #custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        font-size: 24px;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s;
+      }
+
+      .mouse-trail {
+        position: fixed;
+        font-size: 16px;
+        pointer-events: none;
+        z-index: 9999;
+        animation: trailFade 0.8s forwards;
+      }
+
+      @keyframes trailFade {
+        0% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+
+        100% {
+          opacity: 0;
+          transform: scale(0.5) translateY(20px);
+        }
+      }
+
+      /* === LAYOUT === */
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+      }
+
+      .section-title {
+        text-align: center;
+        font-family: var(--font-heading);
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+      }
+
+      /* === CLAW MACHINE GAME === */
+      .machine-container {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border: 2px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .game-window {
+        width: 100%;
+        height: 300px;
+        background: #fff0f3;
+        border: 4px solid var(--primary);
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 15px;
+        box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Claw CSS */
+      #claw-arm {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        width: 60px;
+        height: 60px;
+        transform: translateX(-50%);
+        transition: left 0.3s ease, top 1s ease-in-out;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .stem {
+        width: 4px;
+        height: 100vh;
+        background: #888;
+        position: absolute;
+        bottom: 100%;
+      }
+
+      .grabber {
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff4d6d"><path d="M21 11h-3V7a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v4H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2h2a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1zM8 8h8v3H8V8zm12 10h-2v-2H6v2H4v-5h16v5z"/></svg>') no-repeat center/contain;
+      }
+
+      /* Prizes */
+      .prize {
+        position: absolute;
+        bottom: 10px;
+        font-size: 2.5rem;
+        transition: all 0.5s ease;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .game-btn {
+        background: var(--secondary);
+        color: white;
+        border: none;
+        padding: 15px 25px;
+        font-family: var(--font-heading);
+        font-size: 1.2rem;
+        border-radius: 50px;
+        box-shadow: 0 5px 0 #5a189a;
+        transition: 0.1s;
+      }
+
+      .game-btn:active {
+        transform: translateY(5px);
+        box-shadow: 0 0 0 #5a189a;
+      }
+
+      .game-btn.drop {
+        background: var(--primary);
+        box-shadow: 0 5px 0 #c9184a;
+      }
+
+      .game-btn.drop:active {
+        box-shadow: 0 0 0 #c9184a;
+      }
+
+      #win-message {
+        text-align: center;
+        font-weight: bold;
+        color: var(--secondary);
+        height: 24px;
+        margin-top: 10px;
+      }
+
+      /* === WHATSAPP FORM === */
+      .form-container {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        background: rgba(255, 255, 255, 0.7);
+        outline: none;
+        transition: 0.3s;
+      }
+
+      .form-control:focus {
+        border-color: var(--primary);
+        background: #fff;
+      }
+
+      textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .submit-btn {
+        width: 100%;
+        background: #25D366;
+        color: white;
+        border: none;
+        padding: 15px;
+        font-family: var(--font-heading);
+        font-size: 1.2rem;
+        border-radius: 10px;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+      }
+
+      .submit-btn:hover {
+        background: #1ebe5d;
+        transform: scale(1.02);
+      }
+
+      /* === SURPRISE CHAOS BUTTON === */
+      .chaos-container {
+        text-align: center;
+        padding: 40px 0;
+      }
+
+      .chaos-btn {
+        background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff);
+        color: white;
+        border: none;
+        padding: 20px 40px;
+        border-radius: 50px;
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        animation: pulse 2s infinite;
+        box-shadow: 0 10px 30px rgba(131, 56, 236, 0.5);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.05) rotate(3deg);
+        }
+
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Chaos Full Screen Overlay */
+      #chaos-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.5s;
+        overflow: hidden;
+      }
+
+      #chaos-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .chaos-text {
+        font-family: var(--font-heading);
+        font-size: 4rem;
+        color: #fff;
+        text-align: center;
+        text-shadow: 4px 4px 0 var(--primary);
+        animation: shake 0.5s infinite;
+        z-index: 2;
+        padding: 20px;
+      }
+
+      @keyframes shake {
+        0% {
+          transform: translate(1px, 1px) rotate(0deg);
+        }
+
+        25% {
+          transform: translate(-3px, 0px) rotate(2deg);
+        }
+
+        50% {
+          transform: translate(2px, -2px) rotate(-2deg);
+        }
+
+        75% {
+          transform: translate(-1px, 2px) rotate(1deg);
+        }
+
+        100% {
+          transform: translate(1px, -1px) rotate(0deg);
+        }
+      }
+
+      .confetti-piece {
+        position: absolute;
+        width: 10px;
+        height: 20px;
+        animation: confettiFall 3s linear forwards;
+      }
+
+      @keyframes confettiFall {
+        to {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .chaos-text {
+          font-size: 2.5rem;
+        }
+
+        .game-btn {
+          padding: 10px 20px;
+          font-size: 1rem;
+        }
+
+        * {
+          cursor: auto;
+        }
+
+        /* Kembalikan kursor default di mobile */
+        #custom-cursor,
+        .mouse-trail {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <div class="bg-shapes" id="bg-shapes"></div>
+
+    <div id="custom-cursor">💖</div>
+
+    <div class="container">
+      <section class="machine-container">
+        <h2 class="section-title">Dapatkan Hatiku >< 🧸</h2>
+        <div class="game-window" id="game-window">
+          <div id="claw-arm">
+            <div class="stem"></div>
+            <div class="grabber"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="game-btn" onclick="moveClaw(-10)">⬅️ Kiri</button>
+          <button class="game-btn drop" id="btn-drop" onclick="dropClaw()">Tangkap!</button>
+          <button class="game-btn" onclick="moveClaw(10)">Kanan ➡️</button>
+        </div>
+        <p id="win-message"></p>
+      </section>
+
+      <section class="form-container">
+        <h2 class="section-title">Kirimin Aku pesan</h2>
+        <form id="wa-form">
+          <div class="form-group">
+            <label for="wa-name">Nama Kamu</label>
+            <input type="text" id="wa-name" class="form-control" placeholder="Masukkan nama..." required>
+          </div>
+          <div class="form-group">
+            <label for="wa-message">Pesan Untukku</label>
+            <textarea id="wa-message" class="form-control" placeholder="Tulis sesuatu yang manis..."
+              required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="wa-emoji">Pilih Emoji Mood Kamu</label>
+            <select id="wa-emoji" class="form-control" required>
+              <option value="">-- Pilih Emoji --</option>
+              <option value="🥰">🥰 In Love</option>
+              <option value="🤣">🤣 Happy</option>
+              <option value="🥺">🥺 Shy</option>
+              <option value="😎">😎 Cool</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn">Kirim ke WhatsApp 🚀</button>
+        </form>
+      </section>
+
+      <section class="chaos-container">
+        <button class="chaos-btn" onclick="triggerChaos()">Klik Untuk Kejutan 🎉</button>
+      </section>
+    </div>
+
+    <div id="chaos-overlay">
+      <h1 class="chaos-text">Sekarang Kamu akan Tetap disini Bersamaku Selamanya 😆</h1>
+    </div>
+
+    <audio id="chaos-audio">
+      <source src="https://www.myinstants.com/media/sounds/epic-sax-guy-loop.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+      // === 1. CURSOR & MOUSE TRAIL ===
+      const cursor = document.getElementById('custom-cursor');
+      const emojis = ['✨', '💖', '🎉', '🌸'];
+
+      document.addEventListener('mousemove', (e) => {
+        // Update main cursor
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+
+        // Create trail randomly
+        if (Math.random() > 0.7) {
+          const trail = document.createElement('div');
+          trail.className = 'mouse-trail';
+          trail.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+          trail.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+          trail.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+          document.body.appendChild(trail);
+
+          // Cleanup DOM
+          setTimeout(() => trail.remove(), 800);
+        }
+      });
+
+      // Background floating shapes generation
+      const bgContainer = document.getElementById('bg-shapes');
+      for (let i = 0; i < 15; i++) {
+        let shape = document.createElement('div');
+        shape.className = 'shape';
+        shape.style.width = Math.random() * 100 + 50 + 'px';
+        shape.style.height = shape.style.width;
+        shape.style.left = Math.random() * 100 + 'vw';
+        shape.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        shape.style.animationDelay = Math.random() * 5 + 's';
+        bgContainer.appendChild(shape);
+      }
+
+      // === 2. CLAW MACHINE LOGIC ===
+      const clawArm = document.getElementById('claw-arm');
+      const gameWindow = document.getElementById('game-window');
+      const msgBox = document.getElementById('win-message');
+      const btnDrop = document.getElementById('btn-drop');
+
+      let clawPos = 50; // Percentage (0 to 100)
+      let isDropping = false;
+
+      // Initialize Prizes
+      const prizeItems = ['🧸', '🎁', '💖', '💍', '🍫'];
+      const prizesInDOM = [];
+
+      prizeItems.forEach((emoji, index) => {
+        let p = document.createElement('div');
+        p.className = 'prize';
+        p.innerText = emoji;
+        p.style.left = (15 + (index * 18)) + '%'; // Spread them out
+        gameWindow.appendChild(p);
+        prizesInDOM.push({ el: p, grabbed: false });
+      });
+
+      function moveClaw(amount) {
+        if (isDropping) return;
+        clawPos += amount;
+        // Boundaries
+        if (clawPos < 5) clawPos = 5;
+        if (clawPos > 95) clawPos = 95;
+        clawArm.style.left = clawPos + '%';
+        msgBox.innerText = "";
+      }
+
+      function dropClaw() {
+        if (isDropping) return;
+        isDropping = true;
+        btnDrop.disabled = true;
+        msgBox.innerText = "Menangkap...";
+
+        // 1. Move Down
+        clawArm.style.top = '220px';
+
+        setTimeout(() => {
+          // 2. Check Collision Logic
+          let grabbedItem = null;
+          prizesInDOM.forEach(prize => {
+            if (prize.grabbed) return;
+            // Get bounding boxes to check intersection
+            let clawRect = clawArm.getBoundingClientRect();
+            let prizeRect = prize.el.getBoundingClientRect();
+
+            // Simple AABB Collision Detection (Horizontal overlap)
+            if (clawRect.left < prizeRect.right && clawRect.right > prizeRect.left) {
+              grabbedItem = prize;
+            }
+          });
+
+          if (grabbedItem) {
+            grabbedItem.grabbed = true;
+            grabbedItem.el.style.bottom = 'auto';
+            grabbedItem.el.style.left = '50%';
+            grabbedItem.el.style.transform = 'translateX(-50%)';
+            clawArm.appendChild(grabbedItem.el); // Attach to claw
+          }
+
+          // 3. Move Up
+          clawArm.style.top = '-20px';
+
+          setTimeout(() => {
+            if (grabbedItem) {
+              msgBox.innerText = `Yeyyy! Kamu dapat ${grabbedItem.el.innerText}!`;
+              // Drop it out of the claw to 'inventory' (just hide it for simplicity)
+              setTimeout(() => grabbedItem.el.remove(), 1000);
+            } else {
+              msgBox.innerText = "Oops! Coba Lagi yaa ><.";
+            }
+            isDropping = false;
+            btnDrop.disabled = false;
+          }, 1000); // Wait for up animation
+
+        }, 1000); // Wait for down animation
+      }
+
+      // === 3. WHATSAPP FORM LOGIC ===
+      document.getElementById('wa-form').addEventListener('submit', function (e) {
+        e.preventDefault(); // Stop page reload
+
+        // Get values
+        const name = document.getElementById('wa-name').value.trim();
+        const message = document.getElementById('wa-message').value.trim();
+        const emoji = document.getElementById('wa-emoji').value;
+
+        // Validation (Browser handles 'required', but good practice to double check)
+        if (!name || !message || !emoji) {
+          alert("Hei, isi semua formnya dulu ya! 😉");
+          return;
+        }
+
+        // Target Phone Number (GANTI DENGAN NOMOR WA ANDA)
+        const phoneNumber = "6282261081469"; // Format: Kode negara tanpa '+'
+
+        // Format Text
+        const textToSend = `Halo, aku ${name}.\n\nAku mau bilang: ${message}\n\nEmoji: ${emoji}`;
+
+        // Encode URI
+        const encodedText = encodeURIComponent(textToSend);
+
+        // Redirect to WhatsApp
+        const waURL = `https://wa.me/${phoneNumber}?text=${encodedText}`;
+        window.open(waURL, '_blank');
+      });
+
+      // === 4. CHAOS SURPRISE LOGIC ===
+      function triggerChaos() {
+        const overlay = document.getElementById('chaos-overlay');
+        const audio = document.getElementById('chaos-audio');
+
+        overlay.classList.add('active');
+        audio.play().catch(e => console.log("Audio autoplay require interaction first."));
+
+        // Generate Confetti Machine Gun
+        let confettiCount = 0;
+        const colors = ['#ff006e', '#8338ec', '#3a86ff', '#ffbe0b', '#fb5607'];
+
+        const interval = setInterval(() => {
+          if (confettiCount > 150) {
+            clearInterval(interval);
+            return;
+          }
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti-piece';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.left = Math.random() * 100 + 'vw';
+          confetti.style.top = '-20px';
+
+          // Randomize rotation and size
+          confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+          overlay.appendChild(confetti);
+
+          // Cleanup DOM
+          setTimeout(() => confetti.remove(), 3000);
+          confettiCount++;
+        }, 20);
+
+        // Hide overlay when clicked
+        overlay.addEventListener('click', () => {
+          overlay.classList.remove('active');
+          audio.pause();
+          audio.currentTime = 0;
+        }, { once: true }); // Only trigger once per active session
+      }
+    </script>
+  </body>
+
+</html>
